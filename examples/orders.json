@@ -1,0 +1,24 @@
+{
+  "name": "示例制造厂",
+  "unit": "万元",
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "available": "2026-01-03",
+  "base": 3000,
+  "floor": 2500,
+  "prior":   {"revenue": 10000, "receivables": 2000, "inventory": 1500, "profit": 1200, "cfo": 1100},
+  "current": {"revenue": 16000, "receivables": 6500, "inventory": 3800, "profit": 2000, "cfo": -800},
+  "sample_sales": 3700,
+  "deals": [
+    {"id":"A","booked":"2025-12-28","sales":1500,"cost":900,"acceptance":"yes","due":"2026-01-12"},
+    {"id":"B","booked":"2025-12-29","sales":600,"cost":360,"acceptance":"yes","due":"2026-02-01"},
+    {"id":"C","booked":"2025-11-18","sales":1600,"cost":800,"acceptance":"yes","due":"2025-12-18"}
+  ],
+  "evidence": [
+    {"ref":"WH-A","deal":"A","source":"internal","occurred":"2025-12-30","known":"2026-01-03","amount":1500},
+    {"ref":"ACK-A","deal":"A","source":"customer","occurred":"2026-01-05","known":"2026-01-08","amount":1500},
+    {"ref":"BANK-A","deal":"A","source":"bank","occurred":"2026-01-10","known":"2026-01-11","amount":1500},
+    {"ref":"TEST-B-LATER","deal":"B","source":"customer","occurred":"2025-12-31","known":"2026-01-20","amount":600},
+    {"ref":"ACK-C","deal":"C","source":"customer","occurred":"2025-11-18","known":"2026-01-03","amount":1600}
+  ]
+}

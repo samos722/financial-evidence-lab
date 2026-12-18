@@ -1,0 +1,27 @@
+# Deny by default. Private input files and generated reviews never belong in Git.
+*
+!/.gitignore
+!/README.md
+!/ledger/
+!/ledger/__init__.py
+!/ledger/__main__.py
+!/ledger/inputs.py
+!/ledger/review.py
+!/ledger/cash.py
+!/ledger/report.py
+!/tests/
+!/tests/test_cash.py
+!/tests/test_review.py
+!/tests/test_extra.py
+!/tests/test_report.py
+!/docs/
+!/docs/case.md
+!/docs/constraints.md
+!/docs/guide.md
+!/examples/
+!/examples/retail.csv
+!/examples/orders.json
+!/web/
+!/web/layout.html
+!/web/style.css
+!/web/ui.js
