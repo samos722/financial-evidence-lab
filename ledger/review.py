@@ -26,15 +26,19 @@ def payment(row, docs, asof):
     return "matched" if docs["bank"]["amount"] == row["sales"] else "difference"
 
 
-def screen(d):
-    old, new = d["prior"], d["current"]
+def flags_for(old, new):
     flags = [k for k in ("receivables", "inventory") if new[k] * old["revenue"] > old[k] * new["revenue"]]
     if new["profit"] > old["profit"] and new["cfo"] < old["cfo"]:
         flags.append("divergence")
+    return flags
+
+
+def screen(d):
+    old, new = d["prior"], d["current"]
     return {
         "prior": old,
         "current": new,
-        "flags": flags,
+        "flags": flags_for(old, new),
         "gap": new["profit"] - new["cfo"],
         "sample": d["sample_sales"],
     }

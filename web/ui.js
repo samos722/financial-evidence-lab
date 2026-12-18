@@ -1,36 +1,4 @@
 'use strict';
-const $ = id => document.getElementById(id);
-const raw = JSON.parse($('data').textContent);
-const money = n => n.toLocaleString('en-US', {
-  maximumFractionDigits: 3
-});
-const signed = n => (n > 0 ? '+' : '') + money(n);
-const e = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"',
-  '&quot;').replaceAll("'", "&#39;");
-const put = (id, html) => {
-  $(id).innerHTML = html
-};
-const txt = (id, msg) => {
-  $(id).textContent = msg
-};
-const tag = (s, ok = false) => '<span class="tag ' + (ok ? 'ok' : '') + '">' + e(s) + '</span>';
-const line = (s, t, c = '') => '<div class="line ' + c + '"><div>' + s + '</div><b>' + t + '</b></div>';
-
-function stats(id, items) {
-  put(id, items.map(([k, v, h]) => '<div><small>' + e(k) + '</small><strong class="stat">' + e(v) +
-    '</strong><span class="sub">' + e(h) + '</span></div>').join(''));
-}
-
-function tab(sales) {
-  $('sales').hidden = !sales;
-  $('annual').hidden = sales;
-  $('orders').setAttribute('aria-pressed', String(sales));
-  $('cash').setAttribute('aria-pressed', String(!sales));
-}
-$('orders').onclick = () => tab(true);
-$('cash').onclick = () => tab(false);
-$('print').onclick = () => window.print();
-txt('date', '报告截止日　' + raw.asof);
 const cut = {
   conflict: ['验收证据冲突', '核对客户实际验收记录、原订单和补充协议。内部日期可能只是出库日。'],
   missing: ['缺客户验收记录', '索取签收与验收底稿，排查资料迟交。缺证不能推定未验收。'],
@@ -156,12 +124,12 @@ function display(d) {
 if (raw.order) {
   const snapshots = [...raw.history, raw.order];
   for (const d of snapshots) $('asof').add(new Option(d.asof, d.asof));
-  $('asof').value = snapshots.some(x => x.asof === '2026-01-15') ? '2026-01-15' : raw.order.asof;
+  $('asof').value = snapshots.length >= 3 ? snapshots[1].asof : raw.order.asof;
   $('asof').onchange = () => display(snapshots[$('asof').selectedIndex]);
   $('asof').onchange();
 } else {
   $('orders').hidden = true;
-  tab(false)
+  tab('cash')
 }
 
 const names = {
@@ -173,7 +141,7 @@ const names = {
 };
 const labels = ['存货贡献', '应付贡献', '购建支出'];
 const scenarioName = i => i === 0 ? '实际' : labels.filter((_, j) => i & (1 << j)).map(x => x.slice(0, 2)).join(
-' + ');
+  ' + ');
 
 function annual() {
   const p = raw.retail[$('period').selectedIndex];
@@ -205,7 +173,7 @@ function annual() {
     1000) + '。' + (p.weekly_flip ? '周均和年度变化方向相反。' : '') + '周均未消除季节性。');
   if (b.combined) notes.push('应付含其他经营负债，购建含软件。');
   if (b.company === 'BJs') notes.push('购建支出已扣处置。');
-  if (b.company === 'Nordstrom' && b.fy >= 2023) notes.push('留意加拿大业务退出导致的合并范围变化。');
+  if (p.scope_note) notes.push(p.scope_note);
   txt('scope', notes.join(' '));
   put('sources', [a, b].map(r => line('<a rel="noreferrer" target="_blank" href="' + e(r.url) + '">FY' + r.fy +
     ' · 10-K 第 ' + e(r.page) + ' 页 ↗</a><br>期末 ' + r.end + ' · 披露 ' + r.filed,
@@ -220,7 +188,7 @@ if (raw.retail.length) {
   annual();
   const n = raw.retail.filter(p => p.flips.length).length;
   txt('summary', raw.retail.length + ' 组年度比较中有 ' + n +
-  ' 组可翻转。假设之间可能联动，翻转只反映算术敏感性。须另查金额重要性和实际经营条件。不能由此预测下期现金或认定舞弊。');
+    ' 组可翻转。假设之间可能联动，翻转只反映算术敏感性。须另查金额重要性和实际经营条件。不能由此预测下期现金或认定舞弊。');
 } else {
   $('cashbody').hidden = true;
   $('period').disabled = true;

@@ -1,0 +1,31 @@
+<section id="history-panel" hidden>
+  <div class="heading">
+    <div><small>美国上市公司　/　原始 10-K</small>
+      <h1>如果只看当年的报表，会先查谁？</h1>
+    </div>
+    <label>对比年度 <select id="hy"></select></label>
+  </div>
+  <p id="history-intro">沿用三项筛查。先看复核工作量，再查单项变化、业务背景和原始报表。公司为事后选取的教学样本，同业未经逐笔核实。</p>
+  <p id="empty-year" hidden>截至本日没有完整相邻两年首报。缺件不计为零。</p>
+  <div id="paired">
+    <div class="gates" id="gates" role="group" aria-label="选择复核门槛"></div>
+    <div class="history-grid">
+      <article>
+        <h2>逐家公司查看</h2>
+        <p id="workload" aria-live="polite"></p>
+        <div class="hrow columnheads"><span>公司</span><span>应收</span><span>存货</span><span>背离</span><span>触发</span></div>
+        <div id="matrix"></div>
+        <div class="history-help">应收与存货展示期末余额占收入的变化，单位为百分点。背离指净利润上升且经营现金流下降。点选任一行可查原数。</div>
+      </article>
+      <article class="file-card"><div id="filing-diff" aria-live="polite"></div></article>
+    </div>
+    <article id="later-card" hidden>
+      <div class="bar-title"><h2>后来披露了什么？</h2>
+        <button id="reveal" aria-expanded="false" aria-controls="outcome">查看独立材料</button>
+      </div>
+      <p>以下资料按企业归档。未收录材料的企业状态未知。切换材料不会改变初筛名单。</p>
+      <div id="outcome" hidden></div>
+    </article>
+    <p>复核门槛只调节排队数量。多项触发可能来自同一经营变化，零项也可能遗漏关键交易。请勿据此推断舞弊或统计识别率。</p>
+  </div>
+</section>

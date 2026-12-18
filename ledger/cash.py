@@ -65,6 +65,11 @@ def pair(old, now):
         "values": values,
         "flips": flips,
         "weekly_flip": weekly * change < 0,
+        "scope_note": (
+            "留意加拿大业务退出导致的合并范围变化。"
+            if now["company"] == "Nordstrom" and now["fy"] >= 2023
+            else ""
+        ),
         "minimum": min((m.bit_count() for m in flips), default=None),
     }
 

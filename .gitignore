@@ -25,3 +25,15 @@
 !/web/layout.html
 !/web/style.css
 !/web/ui.js
+!/docs/replay-plan.md
+!/docs/replay-findings.md
+!/docs/under-armour.md
+!/examples/first_reports.csv
+!/examples/followup.json
+!/ledger/replay.py
+!/tests/test_replay.py
+!/web/replay.html
+!/web/replay.js
+!/web/replay.css
+!/web/common.js
+!/web/examples.html

@@ -4,7 +4,15 @@
 
 本项目提供可离线运行的财务尽调教学工具。输入结构化的订单、验收记录和回款摘要，查看哪些证据能改变营业利润是否达标的判断。另有独立的美国零售业现金流案例，全部取自公司 10-K。
 
-**[下载交互演示（单个 HTML 文件）](https://github.com/samos722/financial-evidence-lab/releases/download/v0.1.0/index.html)**　·　[数据口径和输入模板说明](docs/guide.md)　·　[真实监管案例](docs/case.md)
+**[先看 2017 年截点的首报](https://github.com/samos722/financial-evidence-lab/releases/download/v0.2.0/replay-2017.html)**　·　[下载完整版演示](https://github.com/samos722/financial-evidence-lab/releases/download/v0.2.0/index.html)　·　[输入说明](docs/guide.md)
+
+## 用历史报表做一次限额复核
+
+只看六家公司当时的首份年度报告，如果要求至少两条线索才查，哪些公司会留下？先用 2017 年截点的独立 HTML 选择门槛、点开各行查看原报。然后在完整版的「首报复核」中查看独立的后续材料。
+
+FY2015 有三家达到两项门槛，FY2016 仅一家。新增演示保留了这组不稳定的结果。每项线索都可以回查两份首报，未被选中的企业同样可查。案例经过事后选取，无法据此估计舞弊识别率。
+
+[复算表和研究限制](docs/replay-findings.md) · [原定方案与下一阶段](docs/replay-plan.md) · [Super Micro 案例](docs/case.md) · [Under Armour 案例](docs/under-armour.md)
 
 ## 用一分钟核对一笔交易
 
@@ -36,11 +44,12 @@
 
 ```sh
 python -m unittest discover -s tests -v
-python -m ledger --as-of 2026-01-31 --out report
+python -m ledger --replay-only --as-of 2017-04-01 --out first
+python -m ledger --as-of 2026-01-31 --with-followup --out report
 python -m ledger --retail-only --as-of 2024-12-31 --out earlier
 ```
 
-直接打开 `report/index.html`。同目录的 `analysis.json` 供程序使用，包含指定截止日的计算和来源。教学演示预选 1 月 15 日以展示补证前的状态，页面上方可换日期。形如 `--as-of 2026-01-15` 的单次构建不会嵌入其后取得的单据。
+直接打开 `report/index.html`。同目录的 `analysis.json` 供程序使用，包含指定截止日的计算和来源。省略 `--with-followup` 时不会读取后续材料。仅用 `--replay-only` 可构建独立历史页，不嵌入订单与零售代码。较早日期有部分公司尚未披露，分母会随之变化。教学订单预选 1 月 15 日以展示补证前的状态，页面上方可换日期。形如 `--as-of 2026-01-15` 的单次构建不会嵌入其后取得的单据。
 
 测试会对三组证据日期逐一枚举所有未决订单的去留，核对 2,158 至 3,002 的每个整数门槛，共 2,535 组。它检验公式及边界，不能证明真实世界的识别准确率。
 

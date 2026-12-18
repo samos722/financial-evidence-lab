@@ -1,0 +1,29 @@
+<section id="sales">
+<div class="heading"><div><small id="badge"></small><h1>哪些订单会改变利润判断？</h1></div>
+<label id="pick">证据截至 <select id="asof"></select></label></div>
+<div id="context" class="context"></div>
+<div class="stats" id="kpis"></div>
+<div class="grid">
+<article><h2>订单核查 <span class="unit" id="u"></span></h2>
+<p>勾选未决订单，模拟把该笔销售和配比成本一同移出当年。展开查看证据。</p>
+<div id="rows"></div></article>
+<article class="decision"><small>情景试算 · 营业利润</small>
+<div id="projection" aria-live="polite"></div><div id="scale"><b></b><i></i></div>
+<label>最低要求（含等号）<input id="limit" type="number" step="1" min="-1000000000000" max="1000000000000"></label>
+<p id="threshold"></p><hr><h3>优先核实</h3><div id="next"></div>
+<button id="all">选择全部未决项</button> <button id="clear">还原报表</button></article>
+</div>
+<article><h2>全公司财务线索</h2><div id="contextStats"></div><div id="flags"></div></article>
+<p>范围仅含所列独立订单的跨年验收风险。即使已回款也需检查合同。假设相关成本能同时转回，未处理税费、退货和合同联动。压力情景不构成调整建议或舞弊认定。</p>
+</section>
+<section id="annual" hidden>
+<div class="heading"><div><small>公开 10-K　/　百万美元</small><h1>现金改善依赖哪些因素？</h1></div>
+<label>相邻财年 <select id="period"></select></label></div>
+<p>以下对比独立于订单示例。现金净额采用经营现金流减报表购建支出，替换的是流量贡献，不是资产负债表余额。</p>
+<div id="cashbody"><div id="cashstats" class="stats"></div><div class="grid">
+<article><h2>把所选项目换回上年水平</h2><div id="switches"></div>
+<div id="sensitivity" aria-live="polite"></div><div id="scope"></div></article>
+<article><h2>八种组合 <span class="unit">同比变化</span></h2><div id="eight"></div></article>
+</div><article><h2>原表与核对</h2><div id="sources"></div></article></div>
+<p id="summary"></p>
+</section>
