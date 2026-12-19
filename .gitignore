@@ -43,3 +43,7 @@
 !/examples/interest_windows.csv
 !/ledger/reproduce.py
 !/tests/test_reproduce.py
+!/docs/working-paper.md
+!/examples/review_overlap.csv
+!/ledger/coverage.py
+!/tests/test_coverage.py

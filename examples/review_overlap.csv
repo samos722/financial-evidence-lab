@@ -1,0 +1,3 @@
+first_prompt,second_prompt,cutoff,both,first_only,second_only,neither,same_verdict_exits,same_verdict_entries,opposite_exits,opposite_entries
+95,80,95,187,301,1,154,289,0,1,0
+95,65,65,523,21,23,76,1,1,0,0
