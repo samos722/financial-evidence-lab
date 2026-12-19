@@ -37,3 +37,9 @@
 !/web/replay.css
 !/web/common.js
 !/web/examples.html
+!/docs/research.md
+!/docs/engineering.md
+!/examples/research_snapshot.json
+!/examples/interest_windows.csv
+!/ledger/reproduce.py
+!/tests/test_reproduce.py

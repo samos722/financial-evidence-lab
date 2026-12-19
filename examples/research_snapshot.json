@@ -1,0 +1,195 @@
+{
+  "snapshot_date": "2026-12-19",
+  "experiment": {
+    "all_n": 649,
+    "issuers": 15,
+    "common_n": 643,
+    "paired_n": 644,
+    "arms": [
+      95,
+      80,
+      65
+    ],
+    "valid": [
+      647,
+      648,
+      645
+    ],
+    "submitted": [
+      489,
+      543,
+      546
+    ],
+    "explicit": [
+      545,
+      556,
+      547
+    ],
+    "external_counts": [
+      [
+        488,
+        540,
+        544
+      ],
+      [
+        188,
+        543,
+        555
+      ],
+      [
+        134,
+        471,
+        546
+      ]
+    ],
+    "paired_submitted": [
+      490,
+      547
+    ],
+    "paired_enter": 67,
+    "paired_exit": 10,
+    "paired_verdict_changed": 51,
+    "paired_keep_remove": 6,
+    "same_verdict_lost_at95": 289,
+    "only_one_at65": 44,
+    "all_pass_at65": 514,
+    "all_pass_disagree_at65": 12,
+    "only_strict_yes": 3,
+    "only_loose_yes": 1,
+    "both_missing": 1,
+    "submission_ci_pp": [
+      5.6,
+      12.2
+    ],
+    "explicit_ci_pp": [
+      -2.1,
+      2.4
+    ]
+  },
+  "paired_subset": {
+    "deepseek-flash": {
+      "paired": 198,
+      "self_submit": [
+        150,
+        170
+      ],
+      "qualified_at95": [
+        150,
+        44
+      ],
+      "only_one_at95": 108
+    },
+    "opus": {
+      "paired": 200,
+      "self_submit": [
+        63,
+        152
+      ],
+      "qualified_at95": [
+        63,
+        2
+      ],
+      "only_one_at95": 61
+    },
+    "sonnet": {
+      "paired": 200,
+      "self_submit": [
+        100,
+        167
+      ],
+      "qualified_at95": [
+        100,
+        3
+      ],
+      "only_one_at95": 97
+    }
+  },
+  "intake": {
+    "annual_pairs": 4528,
+    "scored": 2356,
+    "held": 2172
+  },
+  "bridge": {
+    "years": 4615,
+    "candidate": 1077,
+    "eligible": 437,
+    "low": 149,
+    "fcf": 413,
+    "negative": 62
+  },
+  "forward": {
+    "pairs": 1769,
+    "issuers": 431,
+    "exposed": 631,
+    "control": 1138,
+    "exposed_down": 237,
+    "control_down": 604,
+    "lo_pp": -20.271354778015617,
+    "hi_pp": -11.140215297433224
+  },
+  "extension": {
+    "picked": 241,
+    "usable": 157,
+    "held": 554,
+    "scored": 399,
+    "pairs": 300,
+    "issuers": 76,
+    "exposed": 117,
+    "control": 183,
+    "exposed_down": 51,
+    "control_down": 98,
+    "lo_pp": -21.472009621894234,
+    "hi_pp": 1.5665959950259665,
+    "annual_pairs": 953
+  },
+  "rolling": {
+    "eligible": 1769,
+    "pairs": 1387,
+    "issuers": 407,
+    "down": 672,
+    "brier_base": 0.2498652940403465,
+    "brier_plus": 0.24914841538956317,
+    "lo": -0.0024952450982146657,
+    "hi": 0.0038548054366066525,
+    "skipped": 382
+  },
+  "dispatch": {
+    "scanned": 4321,
+    "eligible": 2632,
+    "critical": 1152,
+    "distinct": 2613,
+    "followup": 373,
+    "manual": 36,
+    "pending": 0,
+    "received": 2577,
+    "as_of": "2026-12-19T14:38:30+08:00",
+    "cashflow_gap_cutoff_bp": 50,
+    "max_concurrent": 24
+  },
+  "banks": {
+    "pairs": 4314,
+    "growth": 3291,
+    "opposite": 1803,
+    "equal": 0,
+    "equity": 1269,
+    "missing": 5,
+    "non_deposit": 491,
+    "unreconciled": 38,
+    "non_deposit_borrowing_share_up": 388,
+    "equity_borrowing_share_up": 131
+  },
+  "controlled": {
+    "strict_items": 5,
+    "secondary_items": 6,
+    "strict_submitted": [
+      5,
+      5,
+      5
+    ],
+    "secondary_submitted": [
+      0,
+      0,
+      0
+    ]
+  }
+}

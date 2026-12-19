@@ -6,6 +6,23 @@
 
 **[先看 2017 年截点的首报](https://github.com/samos722/financial-evidence-lab/releases/download/v0.2.0/replay-2017.html)**　·　[下载完整版演示](https://github.com/samos722/financial-evidence-lab/releases/download/v0.2.0/index.html)　·　[输入说明](docs/guide.md)
 
+## 研究与工程进展 · 2026 年 12 月 19 日
+
+[研究设计和关键结果](docs/research.md) · [工程进展和数据口径](docs/engineering.md) · [汇总数据 JSON](examples/research_snapshot.json) · [公开财报案例 CSV](examples/interest_windows.csv)
+
+**同一套会计规则和证据，换一种问法，会有多少项目绕过人工复核？** 我们把这个问题与企业分析结合起来，检验哪些未决事项可能改变经营利润、现金流或复核优先级。
+
+|研究问题|本次观察|对决策系统的意义|
+|---|---|---|
+|置信分数能直接共用吗？|643 题中，外部统一按 95 分放行。指令门槛从 95 改为 80，合格数从 488 降到 188|记录提问版本、评分与放行规则，单独测量复核负荷|
+|三项财报线索能否改善预测？|407 家企业、1,387 次滚动预测，Brier 分数改善约 0.00072，95% 区间跨零|暂时只用于选择复核对象，预测增益仍待验证|
+|先查哪一份披露？|8 组付息案例中有 1 组的现金流变化范围跨零|让可能改变方向的证据先进入复核|
+|不同类型企业能否套用同一套指标？|3,291 家存款增长的银行中，1,803 家存款占资产比重下降|银行另看融资结构和权益变动|
+
+**复算本次更新**　运行 `python -m ledger.reproduce`。该命令使用公开行级数据和研究汇总，不需要模型或账户。内部批处理已经完成 4,321 组年度对的增量扫描，相关数字是一次研究快照。下载版 v0.2.0 仍为原有离线演示。
+
+*Research update.* We study how prompt thresholds affect selection for human review and which accounting assumptions can change a financial decision. [Matched-item results](docs/research.md) · [Reproducible filing examples](examples/interest_windows.csv) · [Scope and limitations](docs/engineering.md)
+
 ## 用历史报表做一次限额复核
 
 只看六家公司当时的首份年度报告，如果要求至少两条线索才查，哪些公司会留下？先用 2017 年截点的独立 HTML 选择门槛、点开各行查看原报。然后在完整版的「首报复核」中查看独立的后续材料。
