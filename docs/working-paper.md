@@ -48,6 +48,20 @@ Among 514 items eligible under all three instructions at this cutoff, 12 had opp
 
 On a stratified subset of 200 items, the 95-to-65 prompt comparison also increased self-submissions for Claude Opus 5.5 (63 to 152) and Claude Sonnet 5.5 (100 to 167). At an external cutoff of 95, eligible counts fell from 63 to 2 and from 100 to 3, respectively. The models used different session protocols. Claude processed groups of 25 while DeepSeek received one item per session. The overlapping sample and protocols limit comparisons between models.
 
+### Does a single firm drive the result?
+
+All 643 matched items come from fiscal 2025, with 16 to 70 items per firm. We compare the same items within each market. The table shows how many met the external cutoff of 95 when the instructed threshold changed from 95 to 80. The last column divides the drop in eligible items by the number of matched items in that row.
+
+|Market|Firms|Matched items|Eligible under prompt 95|Eligible under prompt 80|Decline in percentage points|
+|---|---:|---:|---:|---:|---:|
+|China|8|439|335|111|51.03|
+|United States|7|204|153|77|37.25|
+|Pooled|15|643|488|188|46.66|
+
+**Eligibility declined at all 15 firms.** Giving each firm equal weight yields a decline of 44.64 percentage points. Omitting one firm at a time and pooling items from the other 14 yields declines of 43.75 to 48.13 points. These endpoints are the smallest and largest of 15 sensitivity estimates. They measure the influence of individual firms and do not quantify sampling uncertainty.
+
+In the separate preregistered comparison of the 95 and 65 instructions, self-submission rose at 12 firms and stayed constant at three. The equally weighted increase was 9.33 points. Across the 15 omissions the pooled increase ranged from 8.03 to 9.79 points. Each market contains fewer than ten firms and the study covers a single fiscal year. The market breakdown is descriptive and cannot establish why the two declines differ or how they would compare in another year.
+
 ### 3. Does the model defer when a fact is missing?
 
 For a controlled test, we removed a decisive fact. If two completions fit the remaining evidence, lead to opposite verdicts under the frozen policy and have no overriding default, the policy requires deferral. DeepSeek-Flash submitted all five strictly qualifying cases in each condition. On a separately constructed group it deferred on all six in each condition. The strict set fell short of the planned minimum of 30. These small groups do not establish a general error rate or an increase in unsupported submissions under looser instructions.
@@ -56,7 +70,13 @@ For a controlled test, we removed a decisive fact. If two completions fit the re
 
 The study identifies variation in selection under different instructions. It does not establish which policy leads to better accounting judgments, how much analyst time it saves or what financial losses it prevents. Repeated runs within conditions are needed to separate routine model variation from differences across instructions.
 
-The next design withholds the threshold during scoring, reveals it only after the verdict is fixed in a separate condition, and repeats each condition. A planned blinded review by two independent annotators will evaluate a stratified sample of roughly 200 items. At matched review budgets, the objective is to compare inappropriate releases, affected EBITDA amounts and cases that could change a decision.
+### Replication roadmap
+
+The [filing analysis project](engineering.md) screened 7,762 issuers and identified 552 candidates as of December 19, 2026. A separate evidence review scanned 4,321 annual-report pairs and generated 2,613 distinct questions, including follow-ups. These counts describe the resources available for future sampling. The accounting study still covers 15 firms.
+
+1. **New firms and years.** The first replication target is 30 additional firms. The longer-term target of 100–200 firms in total depends on the precision needed and the availability of comparable disclosures. We plan to stratify by industry and fiscal year, exclude original issuers, record selection criteria before scoring and report replication estimates separately.
+2. **Independent scoring.** We plan to compare disclosing the threshold at the outset, revealing it after the verdict is fixed and withholding it throughout. Repeated runs under each condition will help measure model variability.
+3. **Quality and economic consequences.** Two annotators will independently review a planned stratified sample of roughly 200 items, blinded to the model outputs and each other's judgments. At matched review budgets we will compare inappropriate releases, the associated EBITDA amounts and the number of cases that could change an investment or lending decision.
 
 ### Reproduce the published comparisons
 
@@ -68,6 +88,6 @@ python -m ledger.reproduce
 python -m unittest discover -s tests
 ```
 
-The [overlap table](../examples/review_overlap.csv) reports paired counts from the frozen responses. Among exits and entries, it separately counts unchanged and opposite explicit verdicts. The remainder have an explicit verdict under only one prompt. The program checks each row against the [study snapshot](../examples/research_snapshot.json) and calculates net change, items switching status and implied referrals. Researchers can check the aggregate arithmetic. Reconstructing item matches, rerunning the models and estimating firm-clustered intervals require underlying records outside this public release.
+The [overlap table](../examples/review_overlap.csv) reports paired counts from the frozen responses. Among exits and entries, it separately counts unchanged and opposite explicit verdicts. The remainder have an explicit verdict under only one prompt. The program checks each row against the [study snapshot](../examples/research_snapshot.json) and calculates net change, items switching status and implied referrals. Researchers can check the aggregate arithmetic. The market table supports recalculating the pooled declines. Reconstructing item matches, recomputing the firm omissions, rerunning the models and estimating firm-clustered intervals require underlying records outside this public release.
 
 [Financial Evidence Lab](../README.md) also contains separate financial statement demonstrations. They illustrate how to prioritize missing evidence and do not serve as validation labels for this experiment.
